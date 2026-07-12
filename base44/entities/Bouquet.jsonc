@@ -1,0 +1,76 @@
+{
+  "name": "Bouquet",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nombre del ramo"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "cumpleanos",
+        "bodas",
+        "novias",
+        "condolencias",
+        "eventos"
+      ],
+      "description": "Categor\u00eda del ramo"
+    },
+    "price": {
+      "type": "number",
+      "description": "Precio en euros"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n breve del ramo"
+    },
+    "main_flowers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Flores principales incluidas"
+    },
+    "foliage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Verdes y follaje"
+    },
+    "technique": {
+      "type": "string",
+      "description": "T\u00e9cnica de montaje/fabricaci\u00f3n"
+    },
+    "care_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Consejos de cuidado"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Fotograf\u00eda del ramo"
+    },
+    "stock_status": {
+      "type": "string",
+      "enum": [
+        "disponible",
+        "temporada",
+        "agotado"
+      ],
+      "default": "disponible"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "price"
+  ]
+}
