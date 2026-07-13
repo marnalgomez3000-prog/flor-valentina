@@ -1,6 +1,6 @@
-const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me: async()=>null }, entities:new Proxy({}, { get:()=>({ filter:async()=>[], get:async()=>null, create:async()=>({}), update:async()=>({}), delete:async()=>({}) }) }), integrations:{ Core:{ UploadFile:async()=>({ file_url:'' }) } } };
-
 // Datos del negocio — extraídos de Google Maps. Editables en un solo lugar.
+const image = (name) => `${import.meta.env.BASE_URL}images/${name}`;
+
 export const BUSINESS = {
   name: "Floristería Valentina",
   tagline: "Arte botánico vivo",
@@ -32,15 +32,15 @@ export const BUSINESS = {
 };
 
 export const CATEGORIES = [
-  { slug: "cumpleanos", name: "Cumpleaños", desc: "Explosiones de color para celebrar la vida.", image: "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/5b0ac0366_generated_d9b7f047.png" },
-  { slug: "bodas", name: "Bodas", desc: "Composiciones que sellan promesas eternas.", image: "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/9068c3594_generated_24218728.png" },
-  { slug: "novias", name: "Novias", desc: "Ramos delicados hechos para el gran día.", image: "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/314dcbe3c_generated_e2ca4596.png" },
-  { slug: "condolencias", name: "Condolencias", desc: "Homenajes serenos y dignos de recuerdo.", image: "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/535cf69dd_generated_f14c818e.png" },
-  { slug: "eventos", name: "Eventos", desc: "Ambientaciones florales para momentos únicos.", image: "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/b8d29840a_generated_0fc93ba3.png" }
+  { slug: "cumpleanos", name: "Cumpleaños", desc: "Explosiones de color para celebrar la vida.", image: image("cumpleanos.jpg") },
+  { slug: "bodas", name: "Bodas", desc: "Composiciones que sellan promesas eternas.", image: image("bodas.jpg") },
+  { slug: "novias", name: "Novias", desc: "Ramos delicados hechos para el gran día.", image: image("novias.jpg") },
+  { slug: "condolencias", name: "Condolencias", desc: "Homenajes serenos y dignos de recuerdo.", image: image("condolencias.jpg") },
+  { slug: "eventos", name: "Eventos", desc: "Ambientaciones florales para momentos únicos.", image: image("eventos.jpg") }
 ];
 
 export const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
 
-export const HERO_IMAGE = "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/652d4c033_generated_70a0fd97.png";
-export const ABOUT_IMAGE = "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/19ff6b66d_generated_871e862e.png";
-export const DESIGNER_IMAGE = "https://media.db.com/images/public/6a522880ec4e9c2403d4fbb3/a60a68547_generated_666edd9f.png";
+export const HERO_IMAGE = image("hero.jpg");
+export const ABOUT_IMAGE = image("about.jpg");
+export const DESIGNER_IMAGE = image("designer.jpg");

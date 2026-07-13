@@ -1,32 +1,14 @@
-const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me: async()=>null }, entities:new Proxy({}, { get:()=>({ filter:async()=>[], get:async()=>null, create:async()=>({}), update:async()=>({}), delete:async()=>({}) }) }), integrations:{ Core:{ UploadFile:async()=>({ file_url:'' }) } } };
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import BouquetCard from "@/components/BouquetCard";
-import BouquetModal from "@/components/BouquetModal";
 import { CATEGORY_MAP } from "@/lib/business";
 
 export default function Category() {
   const { slug } = useParams();
   const cat = CATEGORY_MAP[slug];
-  const [bouquets, setBouquets] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selected, setSelected] = useState(null);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setLoading(true);
-    db.entities.Bouquet.filter({ category: slug }, "-created_date").then((res) => {
-      setBouquets(res);
-      setLoading(false);
-    });
-  }, [slug]);
-
-  const openModal = (b) => { setSelected(b); setOpen(true); };
 
   return (
     <div className="bg-[#FDFBF7] min-h-screen">
@@ -40,23 +22,12 @@ export default function Category() {
       </header>
 
       <main className="px-6 md:px-12 max-w-[110rem] mx-auto pb-32">
-        {loading ? (
-          <div className="flex justify-center py-32"><div className="w-8 h-8 border-4 border-[#1A3C34]/20 border-t-[#2EC4B6] rounded-full animate-spin" /></div>
-        ) : bouquets.length === 0 ? (
-          <div className="text-center py-24">
-            <p className="serif text-3xl mb-4">Colección en preparación</p>
-            <p className="text-[#1A3C34]/60">Muy pronto tendremos nuevas creaciones en esta categoría.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {bouquets.map((b, i) => (
-              <BouquetCard key={b.id} bouquet={b} delay={(i % 3) * 0.1} onClick={() => openModal(b)} />
-            ))}
-          </div>
-        )}
+        {cat?.image && <img src={cat.image} alt={cat.name} className="w-full h-[45vh] min-h-80 object-cover rounded-2xl" />}
+        <div className="text-center py-20">
+          <p className="serif text-3xl mb-4">Colección en preparación</p>
+          <p className="text-[#1A3C34]/60">Contacta con nosotros para conocer las creaciones disponibles.</p>
+        </div>
       </main>
-
-      <BouquetModal bouquet={selected} open={open} onOpenChange={setOpen} />
       <Footer />
     </div>
   );

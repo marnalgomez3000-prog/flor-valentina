@@ -25,7 +25,6 @@ export default function Footer() {
             <Link to="/legal/privacidad" className="block hover:text-[#1A3C34]">Política de Privacidad</Link>
             <Link to="/legal/cookies" className="block hover:text-[#1A3C34]">Política de Cookies</Link>
             <Link to="/legal/aviso-legal" className="block hover:text-[#1A3C34]">Aviso Legal</Link>
-            <Link to="/gestion" className="block hover:text-[#1A3C34] pt-2 text-[#2EC4B6]">Acceso empleados</Link>
           </nav>
         </div>
 
